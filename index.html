@@ -74,20 +74,33 @@
             </a>
 
             <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-medium tracking-wide">
+            <nav class="hidden md:flex items-center space-x-5 lg:space-x-7 text-sm font-medium tracking-wide">
                 <a href="#struttura" class="hover:text-terracotta transition-colors">La Struttura</a>
-                <a href="#suite" class="hover:text-terracotta transition-colors">Le Suite</a>
+                <a href="#suite" class="hover:text-terracotta transition-colors">Le Suites</a>
                 <a href="#dintorni" class="hover:text-terracotta transition-colors">Dintorni</a>
                 <a href="#contatti" class="hover:text-terracotta transition-colors">Contatti</a>
+
+                <!-- Selettore Lingua Desktop -->
+                <div class="flex items-center gap-1 px-2.5 py-1 rounded-full border border-current/25 text-xs font-bold">
+                    <span class="text-terracotta">IT</span>
+                    <span class="opacity-40">|</span>
+                    <a href="index-en.html" class="opacity-75 hover:opacity-100 hover:text-terracotta transition-colors" title="Switch to English">EN</a>
+                </div>
+
                 <a href="#prenota" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaHover text-white font-semibold shadow-md transition-all transform hover:-translate-y-0.5">
                     Verifica Disponibilità
                 </a>
             </nav>
 
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" aria-label="Apri menu" class="md:hidden p-2 rounded-lg focus:outline-none">
-                <i class="fa-solid fa-bars text-2xl"></i>
-            </button>
+            <!-- Mobile Controls -->
+            <div class="flex items-center gap-3 md:hidden">
+                <a href="index-en.html" class="px-2.5 py-1 rounded-full border border-current/30 text-xs font-bold hover:text-terracotta transition-colors" title="Switch to English">
+                    EN
+                </a>
+                <button id="mobile-menu-btn" aria-label="Apri menu" class="p-2 rounded-lg focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Mobile Menu Dropdown -->
@@ -97,6 +110,13 @@
                 <a href="#suite" class="mobile-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-sicilyBlue transition-colors">Le Tre Suites</a>
                 <a href="#dintorni" class="mobile-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-sicilyBlue transition-colors">Scopri i Dintorni</a>
                 <a href="#contatti" class="mobile-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-sicilyBlue transition-colors">Contatti & Dove Siamo</a>
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-ivory border border-sand text-sm">
+                    <span class="text-charcoal/70 text-xs uppercase tracking-wider font-semibold">Lingua</span>
+                    <div class="flex items-center gap-2 font-bold text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-sicilyBlue text-white">IT</span>
+                        <a href="index-en.html" class="px-2.5 py-1 rounded-lg text-charcoal hover:bg-sand transition-colors">EN</a>
+                    </div>
+                </div>
                 <a href="#prenota" class="mobile-link py-3 px-4 rounded-xl bg-sicilyBlue text-white text-center font-semibold shadow-md">
                     Verifica Disponibilità
                 </a>
@@ -253,7 +273,7 @@
     </section>
 
     <!-- =====================================================================
-         4. SEZIONE "LE TRE SUITE INDIPENDENTI" + TABELLA STAGIONALE (€ 40 - € 100)
+         4. SEZIONE "LE TRE SUITES INDIPENDENTI" + TABELLA STAGIONALE (€ 40 - € 100)
          ===================================================================== -->
     <section id="suite" class="py-20 lg:py-28 bg-sand/60 border-y border-sand">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -319,7 +339,7 @@
                 <div class="mt-4 pt-3.5 border-t border-sand flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-charcoal/85 bg-ivory/60 rounded-xl px-4 py-3">
                     <i class="fa-solid fa-circle-info text-terracotta mt-0.5 sm:mt-0 shrink-0"></i>
                     <p>
-                        <strong>Tassa di soggiorno:<strong> € 1 a persona</strong> per le prime <strong>5 notti</strong>, da pagare all'arrivo in contanti in struttura.
+                        <strong>Tassa di soggiorno:</strong> è prevista la tassa di soggiorno di <strong>€ 1 a persona</strong> per le prime <strong>5 notti</strong>, da pagare all'arrivo in contanti in struttura.
                     </p>
                 </div>
             </div>
@@ -461,8 +481,8 @@
                                     <span>Induzione, microonde, frigo, bollitore & caffè</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <i class="fa-solid fa-wind text-terracotta w-4"></i>
-                                    <span>Lavatrice, clima, TV e balcone luminoso</span>
+                                    <i class="fa-solid fa-shirt text-terracotta w-4"></i>
+                                    <span><strong>Lavatrice</strong>, clima, TV e balcone luminoso</span>
                                 </div>
                             </div>
                         </div>
@@ -908,7 +928,7 @@
                         </div>
                         <div>
                             <span class="text-ivory/60 block">Alloggi:</span>
-                            <span class="text-white font-semibold">3 Suite Singole (1° Piano)</span>
+                            <span class="text-white font-semibold">3 Suites Singole (1° Piano)</span>
                         </div>
                     </div>
                 </div>
@@ -1081,7 +1101,10 @@
             if (e.target.id === 'gallery-modal') closeGallery();
         });
         document.addEventListener('keydown', (e) => {
+            if (document.getElementById('gallery-modal').classList.contains('hidden')) return;
             if (e.key === 'Escape') closeGallery();
+            if (e.key === 'ArrowRight') nextGalleryImg();
+            if (e.key === 'ArrowLeft') prevGalleryImg();
         });
 
         // 4. Calcolo Automatico Prezzi Stagionali (€ 40 – € 100, notte per notte)

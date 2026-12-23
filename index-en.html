@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alcantara Suite | B&B in Erice Casa Santa - Trapani, Sicily</title>
+    <meta name="description" content="Alcantara Suite: three elegant independent studio suites located on the first floor at Via Alcantara 24 in Erice Casa Santa, Trapani (2, 3 and 2 beds).">
+
+    <!-- Elegant Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B3B5A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23C88A55' stroke-width='2.5'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23FAF8F5'%3EAS%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for elegant icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        sand: '#F2ECE4',
+                        sicilyBlue: '#1B3B5A',
+                        sicilyBlueDark: '#12283E',
+                        terracotta: '#C88A55',
+                        terracottaHover: '#B37642',
+                        charcoal: '#2C3539',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(27, 59, 90, 0.08)',
+                        'card': '0 20px 40px -15px rgba(27, 59, 90, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes slowZoom {
+            0% { transform: scale(1.0); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1.0); }
+        }
+        .hero-slow-zoom {
+            animation: slowZoom 28s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. HEADER & FIXED NAVIGATION
+         ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Enlarged Logo -->
+            <a href="#home" class="flex items-center gap-3.5 group">
+                <div class="h-14 w-20 sm:h-16 sm:w-24 rounded-xl overflow-hidden border-2 border-terracotta/90 bg-white shadow-md transition-transform duration-300 group-hover:scale-105 shrink-0 flex items-center justify-center">
+                    <img src="foto/logo.jpg" alt="Alcantara Suite Logo" class="w-full h-full object-contain p-0.5">
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight block leading-none">Alcantara Suite</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] opacity-85 block mt-1">Erice Casa Santa</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center space-x-5 lg:space-x-7 text-sm font-medium tracking-wide">
+                <a href="#struttura" class="hover:text-terracotta transition-colors">The Property</a>
+                <a href="#suite" class="hover:text-terracotta transition-colors">The Suites</a>
+                <a href="#dintorni" class="hover:text-terracotta transition-colors">Surroundings</a>
+                <a href="#contatti" class="hover:text-terracotta transition-colors">Contact</a>
+
+                <!-- Language Switcher Desktop -->
+                <div class="flex items-center gap-1 px-2.5 py-1 rounded-full border border-current/25 text-xs font-bold">
+                    <a href="index.html" class="opacity-75 hover:opacity-100 hover:text-terracotta transition-colors" title="Passa all'Italiano">IT</a>
+                    <span class="opacity-40">|</span>
+                    <span class="text-terracotta">EN</span>
+                </div>
+
+                <a href="#prenota" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaHover text-white font-semibold shadow-md transition-all transform hover:-translate-y-0.5">
+                    Check Availability
+                </a>
+            </nav>
+
+            <!-- Mobile Controls -->
+            <div class="flex items-center gap-3 md:hidden">
+                <a href="index.html" class="px-2.5 py-1 rounded-full border border-current/30 text-xs font-bold hover:text-terracotta transition-colors" title="Passa all'Italiano">
+                    IT
+                </a>
+                <button id="mobile-menu-btn" aria-label="Open menu" class="p-2 rounded-lg focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white text-charcoal shadow-xl border-t border-sand mt-3 mx-4 rounded-2xl overflow-hidden transition-all">
+            <div class="flex flex-col p-5 space-y-4 font-medium">
+                <a href="#struttura" class="mobile-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-sicilyBlue transition-colors">The Property</a>
+                <a href="#suite" class="mobile-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-sicilyBlue transition-colors">The Three Suites</a>
+                <a href="#dintorni" class="mobile-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-sicilyBlue transition-colors">Explore the Area</a>
+                <a href="#contatti" class="mobile-link py-2 px-3 rounded-xl hover:bg-ivory hover:text-sicilyBlue transition-colors">Contact & Location</a>
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-ivory border border-sand text-sm">
+                    <span class="text-charcoal/70 text-xs uppercase tracking-wider font-semibold">Language</span>
+                    <div class="flex items-center gap-2 font-bold text-xs">
+                        <a href="index.html" class="px-2.5 py-1 rounded-lg text-charcoal hover:bg-sand transition-colors">IT</a>
+                        <span class="px-2.5 py-1 rounded-lg bg-sicilyBlue text-white">EN</span>
+                    </div>
+                </div>
+                <a href="#prenota" class="mobile-link py-3 px-4 rounded-xl bg-sicilyBlue text-white text-center font-semibold shadow-md">
+                    Check Availability
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section id="home" class="relative min-h-[92vh] flex items-center justify-center text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="foto/copertina.jpg"
+                 onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/1B3B5A/FAF8F5?text=Alcantara+Suite+Sicily'"
+                 alt="Sicilian coast near Erice and Trapani"
+                 class="w-full h-full object-cover object-center hero-slow-zoom">
+            <div class="absolute inset-0 bg-gradient-to-b from-sicilyBlueDark/75 via-sicilyBlueDark/55 to-sicilyBlueDark/85"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-12">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm uppercase tracking-[0.2em] mb-6">
+                <i class="fa-solid fa-location-dot text-terracotta"></i>
+                <span>Via Alcantara 24 • Erice Casa Santa (TP)</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6 drop-shadow-sm">
+                Your intimate retreat <br class="hidden sm:inline">
+                <span class="italic font-normal text-terracotta">between the sea and Mount Erice</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-xl text-ivory/90 font-light leading-relaxed mb-10">
+                Welcome to <strong class="font-semibold text-white">Alcantara Suite</strong>: three exclusive independent suites located on the first floor (sleeping 2 or 3 guests each), designed to offer you peace, modern comfort, and warm Sicilian hospitality.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#prenota" class="w-full sm:w-auto px-8 py-4 rounded-full bg-terracotta hover:bg-terracottaHover text-white font-semibold text-base shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <span>Check Availability</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+                <a href="#suite" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-medium text-base transition-all flex items-center justify-center gap-2">
+                    <span>Discover the 3 Suites</span>
+                </a>
+            </div>
+
+            <div class="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs sm:text-sm text-ivory/90">
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-door-open text-terracotta"></i>
+                    <span>3 Independent Suites</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-stairs text-terracotta"></i>
+                    <span>All on the 1st Floor</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bed text-terracotta"></i>
+                    <span>2 or 3 Guests per Suite</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-umbrella-beach text-terracotta"></i>
+                    <span>Minutes from the Beach</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. "THE PROPERTY" SECTION
+         ===================================================================== -->
+    <section id="struttura" class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+                <!-- Composite Images Column -->
+                <div class="lg:col-span-6 relative">
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-7">
+                            <img src="foto/mono1-1.jpg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x800/1B3B5A/FAF8F5?text=Alcantara+Suite'"
+                                 alt="Bright double bedroom at Alcantara Suite"
+                                 class="rounded-3xl shadow-card w-full h-[380px] sm:h-[440px] object-cover">
+                        </div>
+                        <div class="col-span-5 space-y-4">
+                            <!-- Logo Box above 1st Floor -->
+                            <div class="bg-white p-3 rounded-3xl shadow-soft border border-sand flex items-center justify-center">
+                                <div class="rounded-2xl border-2 border-sicilyBlue/20 bg-white p-3 flex items-center justify-center w-full overflow-hidden">
+                                    <img src="foto/logo.jpg" alt="Alcantara Suite Logo" class="w-full h-40 sm:h-48 object-contain">
+                                </div>
+                            </div>
+                            <div class="bg-sicilyBlue text-white p-6 rounded-3xl shadow-soft">
+                                <span class="font-serif text-3xl font-bold text-terracotta block">1st Floor</span>
+                                <p class="text-xs sm:text-sm text-ivory/90 mt-1 leading-relaxed">
+                                    Three independent, private suites, ideal for couples, solo travelers, or small families.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text and Amenities Column -->
+                <div class="lg:col-span-6">
+                    <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em] block mb-3">Authentic Hospitality</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sicilyBlue leading-tight mb-6">
+                        Contemporary elegance in the heart of Erice Casa Santa
+                    </h2>
+                    <p class="text-charcoal/80 text-base sm:text-lg leading-relaxed mb-6">
+                        <strong>Alcantara Suite</strong> (Via Alcantara 24, Erice Casa Santa) offers a relaxing and independent stay in western Sicily. The property features <strong>three suites located on the first floor</strong>, bookable individually: <strong>Suite 1</strong> (2 guests), <strong>Suite 2</strong> (3 guests), and <strong>Suite 3</strong> (2 guests), all equipped with a full kitchenette, balcony, and private bathroom.
+                    </p>
+                    <p class="text-charcoal/80 text-base leading-relaxed mb-8">
+                        Our strategic location in Erice Casa Santa lets you reach both the golden beaches of the Trapani coastline and the panoramic cable car to the medieval hilltop village of Erice in just a few minutes, making every day a new discovery.
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-2xl shadow-soft border border-sand flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ivory text-sicilyBlue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-charcoal">Fast Wi-Fi</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-soft border border-sand flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ivory text-sicilyBlue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-snowflake"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-charcoal">Air Conditioning</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-soft border border-sand flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ivory text-sicilyBlue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-kitchen-set"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-charcoal">Induction Kitchen</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-soft border border-sand flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ivory text-sicilyBlue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shower"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-charcoal">Private Bathroom</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-soft border border-sand flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ivory text-sicilyBlue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-tv"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-charcoal">TV & Balcony</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-soft border border-sand flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ivory text-sicilyBlue flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-cable-car"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-charcoal">Sea & Cable Car</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. "THE THREE INDEPENDENT SUITES" + SEASONAL RATES (€ 40 - € 100)
+         ===================================================================== -->
+    <section id="suite" class="py-20 lg:py-28 bg-sand/60 border-y border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em] block mb-3">Our Accommodations • 1st Floor</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sicilyBlue mb-5">
+                    The Three Independent Suites
+                </h2>
+                <p class="text-charcoal/80 text-base sm:text-lg">
+                    All located on the first floor and bookable individually, with private entrance, balcony, and equipped kitchen: <strong>Suite 1</strong> (2 guests), <strong>Suite 2</strong> (3 guests), and <strong>Suite 3</strong> (2 guests).
+                </p>
+            </div>
+
+            <!-- Seasonal Rates Table (€ 40 – € 100) -->
+            <div class="max-w-4xl mx-auto mb-14 bg-white rounded-3xl shadow-soft border border-sand p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-sand mb-4">
+                    <div class="flex items-center gap-2.5 text-sicilyBlue font-serif text-lg font-bold">
+                        <i class="fa-solid fa-tags text-terracotta"></i>
+                        <span>Seasonal Nightly Rates (€ 40 – € 100)</span>
+                    </div>
+                    <span class="text-xs text-charcoal/65">The booking form automatically calculates a night-by-night estimate</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                    <div class="rounded-2xl bg-ivory p-4 border border-sand/80">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-sicilyBlue/10 text-sicilyBlue text-[11px] font-bold uppercase tracking-wider mb-2">Low Season</span>
+                        <p class="text-xs text-charcoal/70 mb-2">November – April</p>
+                        <div class="flex justify-between text-xs font-semibold text-charcoal">
+                            <span>Suite 1 / Suite 3:</span>
+                            <span class="text-sicilyBlue">€ 40 / night</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-semibold text-charcoal mt-1">
+                            <span>Suite 2 (3 guests):</span>
+                            <span class="text-sicilyBlue">€ 50 / night</span>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-ivory p-4 border border-sand/80">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracottaHover text-[11px] font-bold uppercase tracking-wider mb-2">Mid Season</span>
+                        <p class="text-xs text-charcoal/70 mb-2">May–Jun & Sep–Oct</p>
+                        <div class="flex justify-between text-xs font-semibold text-charcoal">
+                            <span>Suite 1 / Suite 3:</span>
+                            <span class="text-sicilyBlue">€ 60 / night</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-semibold text-charcoal mt-1">
+                            <span>Suite 2 (3 guests):</span>
+                            <span class="text-sicilyBlue">€ 75 / night</span>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl bg-sicilyBlue text-white p-4 border border-sicilyBlueDark">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[11px] font-bold uppercase tracking-wider mb-2">High Season</span>
+                        <p class="text-xs text-ivory/75 mb-2">July – August</p>
+                        <div class="flex justify-between text-xs font-semibold">
+                            <span>Suite 1 / Suite 3:</span>
+                            <span class="text-terracotta">€ 85 / night</span>
+                        </div>
+                        <div class="flex justify-between text-xs font-semibold mt-1">
+                            <span>Suite 2 (3 guests):</span>
+                            <span class="text-terracotta">€ 100 / night</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City Tax Notice -->
+                <div class="mt-4 pt-3.5 border-t border-sand flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-charcoal/85 bg-ivory/60 rounded-xl px-4 py-3">
+                    <i class="fa-solid fa-circle-info text-terracotta mt-0.5 sm:mt-0 shrink-0"></i>
+                    <p>
+                        <strong>Tourist tax:</strong> a city tax of <strong>€ 1 per person</strong> applies for the first <strong>5 nights</strong>, payable in cash upon arrival at the property.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- SUITE 1 (2 Guests) -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-card border border-sand flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="relative h-64 sm:h-72 overflow-hidden group bg-sicilyBlue">
+                            <img id="img-mono1"
+                                 src="foto/mono1-1.jpg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/1B3B5A/FAF8F5?text=Suite+1'"
+                                 alt="Suite 1 - Double bedroom at Alcantara Suite"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 rounded-full bg-sicilyBlue/90 backdrop-blur-sm text-white text-xs font-semibold tracking-wide">
+                                    1st Floor
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold tracking-wide">
+                                    2 Guests
+                                </span>
+                            </div>
+                            <button type="button" onclick="openGallery('mono1')" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-sicilyBlue text-xs font-semibold shadow-md flex items-center gap-1.5 transition-all">
+                                <i class="fa-regular fa-images"></i>
+                                <span>Photos (7)</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-1.5 px-6 pt-4">
+                            <button type="button" onclick="setCardPreview('mono1', 0)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono1-1.jpg" alt="Bed" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono1', 3)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono1-4.jpg" alt="Kitchen" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono1', 2)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono1-3.jpg" alt="Balcony" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono1', 6)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono1-7.jpg" alt="Bathroom" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                <h3 class="font-serif text-2xl font-bold text-sicilyBlue">Suite 1</h3>
+                                <div class="text-right">
+                                    <span class="font-serif text-lg font-bold text-terracotta">€ 40 – 85 <span class="text-xs font-sans font-normal text-charcoal/70">/ night</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-charcoal/80 text-sm leading-relaxed mb-5">
+                                Bright suite for 2 guests featuring a double bed, a kitchenette separated by a sliding door opening onto a balcony, a dining area with wall-mounted TV, and a bathroom with a rainfall shower.
+                            </p>
+
+                            <div class="space-y-2 py-4 border-y border-sand text-xs text-charcoal/85 mb-5">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-user-group text-terracotta w-4"></i>
+                                    <span><strong>2 Guests</strong> (Double bed)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-kitchen-set text-terracotta w-4"></i>
+                                    <span>Induction hob, microwave, fridge, coffee maker</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-shirt text-terracotta w-4"></i>
+                                    <span><strong>Washing machine</strong>, A/C, TV & private balcony</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0">
+                        <button type="button" onclick="selectSuite('mono1')" class="w-full py-3 px-5 rounded-2xl bg-sicilyBlue hover:bg-sicilyBlueDark text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                            <span>Book Suite 1</span>
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- SUITE 2 (3 Guests) -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-card border-2 border-terracotta/40 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 relative">
+                    <div>
+                        <div class="relative h-64 sm:h-72 overflow-hidden group bg-sicilyBlue">
+                            <img id="img-mono2"
+                                 src="foto/mono2-1.jpg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/1B3B5A/FAF8F5?text=Suite+2'"
+                                 alt="Suite 2 - 3 guests at Alcantara Suite"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 rounded-full bg-sicilyBlue/90 backdrop-blur-sm text-white text-xs font-semibold tracking-wide">
+                                    1st Floor
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold tracking-wide">
+                                    3 Guests
+                                </span>
+                            </div>
+                            <button type="button" onclick="openGallery('mono2')" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-sicilyBlue text-xs font-semibold shadow-md flex items-center gap-1.5 transition-all">
+                                <i class="fa-regular fa-images"></i>
+                                <span>Photos (7)</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-1.5 px-6 pt-4">
+                            <button type="button" onclick="setCardPreview('mono2', 0)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono2-1.jpg" alt="Double bed" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono2', 3)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono2-4.jpg" alt="Single bed" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono2', 2)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono2-3.jpg" alt="Wooden kitchen" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono2', 6)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono2-7.jpg" alt="Bathroom" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                <h3 class="font-serif text-2xl font-bold text-sicilyBlue">Suite 2</h3>
+                                <div class="text-right">
+                                    <span class="font-serif text-lg font-bold text-terracotta">€ 50 – 100 <span class="text-xs font-sans font-normal text-charcoal/70">/ night</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-charcoal/80 text-sm leading-relaxed mb-5">
+                                Spacious suite for 3 guests, ideal for couples or small families, furnished with a double bed plus a comfortable single bed, wooden kitchenette, balcony, and private shower bathroom.
+                            </p>
+
+                            <div class="space-y-2 py-4 border-y border-sand text-xs text-charcoal/85 mb-5">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-users text-terracotta w-4"></i>
+                                    <span><strong>3 Guests</strong> (Double + Single bed)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-kitchen-set text-terracotta w-4"></i>
+                                    <span>Induction hob, microwave, fridge, kettle & coffee</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-shirt text-terracotta w-4"></i>
+                                    <span><strong>Washing machine</strong>, A/C, TV & bright balcony</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0">
+                        <button type="button" onclick="selectSuite('mono2')" class="w-full py-3 px-5 rounded-2xl bg-terracotta hover:bg-terracottaHover text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                            <span>Book Suite 2</span>
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- SUITE 3 (2 Guests) -->
+                <article class="bg-white rounded-3xl overflow-hidden shadow-card border border-sand flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="relative h-64 sm:h-72 overflow-hidden group bg-sicilyBlue">
+                            <img id="img-mono3"
+                                 src="foto/mono3-1.jpg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/1B3B5A/FAF8F5?text=Suite+3'"
+                                 alt="Suite 3 - Alcantara Suite"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 rounded-full bg-sicilyBlue/90 backdrop-blur-sm text-white text-xs font-semibold tracking-wide">
+                                    1st Floor
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-terracotta text-white text-xs font-semibold tracking-wide">
+                                    2 Guests
+                                </span>
+                            </div>
+                            <button type="button" onclick="openGallery('mono3')" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-sicilyBlue text-xs font-semibold shadow-md flex items-center gap-1.5 transition-all">
+                                <i class="fa-regular fa-images"></i>
+                                <span>Photos (7)</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-1.5 px-6 pt-4">
+                            <button type="button" onclick="setCardPreview('mono3', 0)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono3-1.jpg" alt="Bed" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono3', 3)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono3-4.jpg" alt="White kitchen" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono3', 5)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono3-6.jpg" alt="Bathroom" class="w-full h-full object-cover">
+                            </button>
+                            <button type="button" onclick="setCardPreview('mono3', 6)" class="h-12 rounded-lg overflow-hidden border border-sand hover:border-terracotta transition-all">
+                                <img src="foto/mono3-7.jpg" alt="Walk-in shower" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                <h3 class="font-serif text-2xl font-bold text-sicilyBlue">Suite 3</h3>
+                                <div class="text-right">
+                                    <span class="font-serif text-lg font-bold text-terracotta">€ 40 – 85 <span class="text-xs font-sans font-normal text-charcoal/70">/ night</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-charcoal/80 text-sm leading-relaxed mb-5">
+                                Elegant suite for 2 guests with a fully equipped white kitchen, a bright dining area overlooking the balcony, and a spacious bathroom with a window, walk-in shower, and washing machine.
+                            </p>
+
+                            <div class="space-y-2 py-4 border-y border-sand text-xs text-charcoal/85 mb-5">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-user-group text-terracotta w-4"></i>
+                                    <span><strong>2 Guests</strong> (Double bed)</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-kitchen-set text-terracotta w-4"></i>
+                                    <span>White kitchen with induction, microwave & fridge</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-shirt text-terracotta w-4"></i>
+                                    <span><strong>Washing machine</strong>, walk-in shower, A/C & balcony</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0">
+                        <button type="button" onclick="selectSuite('mono3')" class="w-full py-3 px-5 rounded-2xl bg-sicilyBlue hover:bg-sicilyBlueDark text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-md">
+                            <span>Book Suite 3</span>
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. "DISCOVER ERICE CASA SANTA & SURROUNDINGS" SECTION
+         ===================================================================== -->
+    <section id="dintorni" class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em] block mb-3">Strategic Location</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-sicilyBlue">
+                        Wonders within easy reach
+                    </h2>
+                </div>
+                <p class="text-charcoal/80 text-sm sm:text-base max-w-md">
+                    Staying at Alcantara Suite at Via Alcantara 24 in Erice Casa Santa puts you at the center of western Sicily's most captivating destinations.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Erice Vetta -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-soft border border-sand">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/1B3B5A/FAF8F5?text=Erice+Vetta'"
+                             alt="Medieval village of Erice"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-sicilyBlue text-xs font-bold">
+                            5 min to Cable Car
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-sicilyBlue mb-2">Erice Hilltop Village</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                            Ride the cable car up 750 meters to stroll along cobbled lanes, visit the Castle of Venus, and taste famous convent pastries.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: San Giuliano Beach -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-soft border border-sand">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/1B3B5A/FAF8F5?text=San+Giuliano+Beach'"
+                             alt="Crystal clear beach"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-sicilyBlue text-xs font-bold">
+                            Just minutes away
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-sicilyBlue mb-2">Coast & San Giuliano</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                            Golden sand, crystal-clear waters, and breathtaking sunsets along the waterfront connecting Erice Casa Santa to Trapani.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Salt Pans & Egadi Islands -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-soft border border-sand">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/1B3B5A/FAF8F5?text=Salt+Pans+and+Egadi'"
+                             alt="Sicilian coastal landscape"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-sicilyBlue text-xs font-bold">
+                            10 min drive
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-sicilyBlue mb-2">Salt Pans & Egadi Islands</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                            Admire the windmills of the Nubia Salt Pans and sail from Trapani port to Favignana, Levanzo, and Marettimo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: San Vito Lo Capo & Zingaro -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-soft border border-sand">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=700&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/1B3B5A/FAF8F5?text=San+Vito+Lo+Capo'"
+                             alt="Mediterranean coves"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-sicilyBlue text-xs font-bold">
+                            35 min drive
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-sicilyBlue mb-2">San Vito & Zingaro Reserve</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                            Explore the unspoiled coves of the Zingaro Nature Reserve and the iconic Caribbean-like beach of San Vito Lo Capo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. INTERACTIVE BOOKING FORM (SEASONAL CALCULATION € 40 - € 100)
+         ===================================================================== -->
+    <section id="prenota" class="py-20 lg:py-28 bg-sicilyBlue text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-terracotta/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Info & Dynamic Price Summary -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em] block">Book Directly</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                        Check availability for your stay
+                    </h2>
+                    <p class="text-ivory/80 text-sm sm:text-base leading-relaxed">
+                        Fill out the form to request availability with no obligation. The system automatically calculates a night-by-night estimate based on the season for <strong>Alcantara Suite</strong>.
+                    </p>
+
+                    <div class="bg-sicilyBlueDark/80 border border-white/15 rounded-3xl p-6 space-y-4">
+                        <h3 class="font-serif text-lg font-semibold text-terracotta flex items-center gap-2">
+                            <i class="fa-solid fa-receipt"></i>
+                            <span>Your Stay Estimate</span>
+                        </h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between text-ivory/80">
+                                <span>Accommodation:</span>
+                                <span id="summary-suite" class="font-semibold text-white">Suite 1 (1st Floor • 2 Guests)</span>
+                            </div>
+                            <div class="flex justify-between text-ivory/80">
+                                <span>Guests:</span>
+                                <span id="summary-guests" class="font-semibold text-white">2 Guests</span>
+                            </div>
+                            <div class="flex justify-between text-ivory/80">
+                                <span>Duration:</span>
+                                <span id="summary-nights" class="font-semibold text-white">Select dates</span>
+                            </div>
+                            <div id="summary-breakdown" class="hidden pt-2 mt-2 border-t border-white/10 text-xs text-ivory/70 space-y-1"></div>
+                        </div>
+                        <div class="pt-4 border-t border-white/15 flex items-baseline justify-between">
+                            <span class="text-xs uppercase tracking-wider text-ivory/70">Estimated Total</span>
+                            <span id="summary-total" class="font-serif text-2xl font-bold text-terracotta">€ 40 – 85 / night</span>
+                        </div>
+                        <p class="text-[11px] text-ivory/60 leading-normal">
+                            Exact rates are calculated per period (Low: Nov–Apr, Mid: May–Jun/Sep–Oct, High: Jul–Aug). A <strong>tourist tax of € 1 per person applies for the first 5 nights</strong>, payable in cash upon arrival at the property. No immediate charge: you will receive direct confirmation via WhatsApp.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Form -->
+                <div class="lg:col-span-7 bg-white text-charcoal rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <form id="booking-form" class="space-y-5" novalidate>
+                        <div>
+                            <label for="suite-select" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                Choose Your Suite (1st Floor)
+                            </label>
+                            <select id="suite-select" name="suite" class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm font-medium transition-all">
+                                <option value="mono1" data-min="40" data-max="85" data-max-guests="2">Suite 1 — 1st Floor (Max 2 guests • € 40–85)</option>
+                                <option value="mono2" data-min="50" data-max="100" data-max-guests="3">Suite 2 — 1st Floor (Max 3 guests • € 50–100)</option>
+                                <option value="mono3" data-min="40" data-max="85" data-max-guests="2">Suite 3 — 1st Floor (Max 2 guests • € 40–85)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="checkin" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                    Check-in Date *
+                                </label>
+                                <input type="date" id="checkin" name="checkin" required class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="checkout" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                    Check-out Date *
+                                </label>
+                                <input type="date" id="checkout" name="checkout" required class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="guests" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                    Number of Guests
+                                </label>
+                                <select id="guests" name="guests" class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm font-medium transition-all">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="fullname" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                    Full Name *
+                                </label>
+                                <input type="text" id="fullname" name="fullname" placeholder="e.g. John Smith" required class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                    Email *
+                                </label>
+                                <input type="email" id="email" name="email" placeholder="name@example.com" required class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                    Phone / WhatsApp *
+                                </label>
+                                <input type="tel" id="phone" name="phone" placeholder="+39 333 0000000" required class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-sicilyBlue mb-2">
+                                Special requests (Optional)
+                            </label>
+                            <textarea id="notes" name="notes" rows="2" placeholder="Estimated arrival time, specific needs..." class="w-full px-4 py-3 rounded-2xl bg-ivory border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 outline-none text-sm transition-all"></textarea>
+                        </div>
+
+                        <div id="form-error" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-center gap-3">
+                            <i class="fa-solid fa-circle-exclamation text-base"></i>
+                            <span id="form-error-text">Please fill in all required fields correctly.</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-8 rounded-2xl bg-terracotta hover:bg-terracottaHover text-white font-bold text-base shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Send Availability Request</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+
+                    <!-- Confirmation Message -->
+                    <div id="booking-confirmation" class="hidden text-center py-8 space-y-5">
+                        <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sicilyBlue">Request Ready to Send!</h3>
+                        <p id="confirmation-details" class="text-charcoal/80 text-sm sm:text-base max-w-md mx-auto leading-relaxed"></p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                            <a id="wa-link-lavinia" href="https://wa.me/393476825798" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Send to Lavinia</span>
+                            </a>
+                            <a id="wa-link-leandro" href="https://wa.me/393494225849" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Send to Leandro</span>
+                            </a>
+                        </div>
+                        <div class="pt-3">
+                            <button type="button" onclick="resetBookingForm()" class="px-6 py-2.5 rounded-xl bg-ivory border border-sand text-sicilyBlue text-xs font-semibold hover:bg-sand transition-colors">
+                                Edit details or make another request
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. FULL FOOTER
+         ===================================================================== -->
+    <footer id="contatti" class="bg-sicilyBlueDark text-ivory/80 pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+                <!-- Column 1: Logo & CIN Codes -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3.5 text-white">
+                        <div class="h-14 w-20 rounded-xl overflow-hidden border-2 border-terracotta bg-white shadow-sm shrink-0 flex items-center justify-center">
+                            <img src="foto/logo.jpg" alt="Alcantara Suite Logo" class="w-full h-full object-contain p-0.5">
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-bold block leading-none">Alcantara Suite</span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-terracotta block mt-1">Erice Casa Santa</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed text-ivory/75">
+                        Three welcoming independent suites on the first floor, bookable individually (Suite 1 & Suite 3 for 2 guests, Suite 2 for 3 guests), located in Erice Casa Santa (TP).
+                    </p>
+                    <div class="bg-white/5 border border-white/15 rounded-2xl p-4 space-y-2 text-xs">
+                        <span class="text-terracotta font-bold uppercase tracking-wider text-[11px] block">National Identification Codes (CIN)</span>
+                        <div class="flex justify-between items-center text-ivory/90 border-b border-white/10 pb-1.5">
+                            <span class="text-ivory/70 font-medium">Suite 1:</span>
+                            <span class="font-mono text-white font-semibold tracking-wide">IT081008C298KATTKQ</span>
+                        </div>
+                        <div class="flex justify-between items-center text-ivory/90 border-b border-white/10 pb-1.5">
+                            <span class="text-ivory/70 font-medium">Suite 2:</span>
+                            <span class="font-mono text-white font-semibold tracking-wide">IT081008C2F2D23PC4</span>
+                        </div>
+                        <div class="flex justify-between items-center text-ivory/90">
+                            <span class="text-ivory/70 font-medium">Suite 3:</span>
+                            <span class="font-mono text-white font-semibold tracking-wide">IT081008C2HJH95Z8Y</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Direct Host Contacts -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-serif text-lg font-semibold text-white mb-3">Contact & Location</h4>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-terracotta mt-1 text-base"></i>
+                        <div>
+                            <span class="text-xs text-terracotta font-semibold uppercase tracking-wider block">Property Address</span>
+                            <span class="text-white font-medium block">Via Alcantara 24, 91016 Erice Casa Santa (TP)</span>
+                            <span class="text-xs text-ivory/65">Sicily, Italy</span>
+                        </div>
+                    </div>
+                    <div class="pt-1 space-y-2.5 text-sm">
+                        <div class="flex items-center justify-between bg-white/5 px-4 py-2.5 rounded-xl border border-white/10">
+                            <div>
+                                <span class="text-xs text-terracotta font-semibold uppercase tracking-wider block">Host Lavinia</span>
+                                <a href="tel:+393476825798" class="text-white font-semibold hover:text-terracotta transition-colors">+39 347 682 5798</a>
+                            </div>
+                            <a href="https://wa.me/393476825798?text=Hello%20Lavinia%2C%20I%20would%20like%20information%20about%20Alcantara%20Suite%20in%20Erice%20Casa%20Santa." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Lavinia" class="w-10 h-10 rounded-full bg-green-600/25 text-green-400 hover:bg-green-600 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                        <div class="flex items-center justify-between bg-white/5 px-4 py-2.5 rounded-xl border border-white/10">
+                            <div>
+                                <span class="text-xs text-terracotta font-semibold uppercase tracking-wider block">Host Leandro</span>
+                                <a href="tel:+393494225849" class="text-white font-semibold hover:text-terracotta transition-colors">+39 349 422 5849</a>
+                            </div>
+                            <a href="https://wa.me/393494225849?text=Hello%20Leandro%2C%20I%20would%20like%20information%20about%20Alcantara%20Suite%20in%20Erice%20Casa%20Santa." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Leandro" class="w-10 h-10 rounded-full bg-green-600/25 text-green-400 hover:bg-green-600 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Quick Navigation -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-serif text-lg font-semibold text-white mb-4">Explore</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#struttura" class="hover:text-terracotta transition-colors">The Property</a></li>
+                        <li><a href="#suite" class="hover:text-terracotta transition-colors">Suite 1 (2 Guests)</a></li>
+                        <li><a href="#suite" class="hover:text-terracotta transition-colors">Suite 2 (3 Guests)</a></li>
+                        <li><a href="#suite" class="hover:text-terracotta transition-colors">Suite 3 (2 Guests)</a></li>
+                        <li><a href="#dintorni" class="hover:text-terracotta transition-colors">Erice & Area</a></li>
+                        <li><a href="#prenota" class="hover:text-terracotta transition-colors">Availability</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Useful Info -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-serif text-lg font-semibold text-white mb-4">Useful Info</h4>
+                    <div class="bg-white/5 rounded-2xl p-4 space-y-2.5 text-xs">
+                        <div>
+                            <span class="text-ivory/60 block">Check-in:</span>
+                            <span class="text-white font-semibold">15:00 – 20:00</span>
+                        </div>
+                        <div>
+                            <span class="text-ivory/60 block">Check-out:</span>
+                            <span class="text-white font-semibold">By 10:30 AM</span>
+                        </div>
+                        <div>
+                            <span class="text-ivory/60 block">Units:</span>
+                            <span class="text-white font-semibold">3 Independent Suites (1st Floor)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-ivory/60 text-center lg:text-left">
+                <p>&copy; <span id="current-year">2026</span> Alcantara Suite — Via Alcantara 24, 91016 Erice Casa Santa (TP). All rights reserved.</p>
+                <p class="font-mono text-[11px] text-ivory/75">CIN: IT081008C298KATTKQ • IT081008C2F2D23PC4 • IT081008C2HJH95Z8Y</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         SUITE PHOTO GALLERY MODAL
+         ===================================================================== -->
+    <div id="gallery-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl relative">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-sand">
+                <h3 id="gallery-title" class="font-serif text-xl font-bold text-sicilyBlue">Suite Gallery</h3>
+                <button type="button" onclick="closeGallery()" aria-label="Close gallery" class="w-9 h-9 rounded-full bg-ivory hover:bg-sand text-charcoal flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="relative bg-charcoal h-[320px] sm:h-[460px] flex items-center justify-center">
+                <img id="gallery-main-img" src="" alt="Suite photo" class="w-full h-full object-contain bg-charcoal">
+                <button type="button" onclick="prevGalleryImg()" aria-label="Previous photo" class="absolute left-4 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-sicilyBlue shadow-md flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="nextGalleryImg()" aria-label="Next photo" class="absolute right-4 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-sicilyBlue shadow-md flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="px-6 py-4 bg-ivory flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p id="gallery-caption" class="text-sm text-charcoal font-medium"></p>
+                <div id="gallery-dots" class="flex items-center gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         INTERACTIVE JAVASCRIPT
+         ===================================================================== -->
+    <script>
+        // 1. Current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Navbar scroll effect & Mobile Menu
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'text-white', 'py-5');
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'text-sicilyBlue', 'shadow-soft', 'py-3.5');
+            } else {
+                navbar.classList.add('bg-transparent', 'text-white', 'py-5');
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'text-sicilyBlue', 'shadow-soft', 'py-3.5');
+            }
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Modal Photo Gallery using local foto/ paths
+        const galleries = {
+            mono1: {
+                title: 'Suite 1 — 1st Floor (2 Guests)',
+                photos: [
+                    { url: 'foto/mono1-1.jpg', caption: 'Bright double bedroom' },
+                    { url: 'foto/mono1-2.jpg', caption: 'Suite 1 interior view' },
+                    { url: 'foto/mono1-3.jpg', caption: 'Private balcony' },
+                    { url: 'foto/mono1-4.jpg', caption: 'Equipped kitchenette' },
+                    { url: 'foto/mono1-5.jpg', caption: 'Room details' },
+                    { url: 'foto/mono1-6.jpg', caption: 'View towards the balcony' },
+                    { url: 'foto/mono1-7.jpg', caption: 'Private bathroom with shower' }
+                ]
+            },
+            mono2: {
+                title: 'Suite 2 — 1st Floor (3 Guests)',
+                photos: [
+                    { url: 'foto/mono2-1.jpg', caption: 'Double bed' },
+                    { url: 'foto/mono2-2.jpg', caption: 'Suite 2 sleeping area' },
+                    { url: 'foto/mono2-3.jpg', caption: 'Wooden kitchenette' },
+                    { url: 'foto/mono2-4.jpg', caption: 'Extra single bed (3 guests total)' },
+                    { url: 'foto/mono2-5.jpg', caption: 'Balcony view' },
+                    { url: 'foto/mono2-6.jpg', caption: 'Entrance and hallway' },
+                    { url: 'foto/mono2-7.jpg', caption: 'Private bathroom with shower cabin' }
+                ]
+            },
+            mono3: {
+                title: 'Suite 3 — 1st Floor (2 Guests)',
+                photos: [
+                    { url: 'foto/mono3-1.jpg', caption: 'Cozy double bedroom on the first floor' },
+                    { url: 'foto/mono3-2.jpg', caption: 'Suite 3 details' },
+                    { url: 'foto/mono3-3.jpg', caption: 'Dining area and interiors' },
+                    { url: 'foto/mono3-4.jpg', caption: 'Equipped white kitchen' },
+                    { url: 'foto/mono3-5.jpg', caption: 'Balcony view' },
+                    { url: 'foto/mono3-6.jpg', caption: 'Bathroom with window' },
+                    { url: 'foto/mono3-7.jpg', caption: 'Walk-in shower and washing machine' }
+                ]
+            }
+        };
+
+        let currentGalleryKey = 'mono1';
+        let currentPhotoIndex = 0;
+
+        function setCardPreview(suiteKey, index) {
+            const photo = galleries[suiteKey].photos[index];
+            const cardImg = document.getElementById(`img-${suiteKey}`);
+            if (cardImg && photo) {
+                cardImg.src = photo.url;
+            }
+        }
+
+        function openGallery(suiteKey) {
+            currentGalleryKey = suiteKey;
+            currentPhotoIndex = 0;
+            updateGalleryView();
+            document.getElementById('gallery-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGallery() {
+            document.getElementById('gallery-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateGalleryView() {
+            const gallery = galleries[currentGalleryKey];
+            const photo = gallery.photos[currentPhotoIndex];
+            document.getElementById('gallery-title').textContent = gallery.title;
+            const imgEl = document.getElementById('gallery-main-img');
+            imgEl.src = photo.url;
+            document.getElementById('gallery-caption').textContent = `${currentPhotoIndex + 1}/${gallery.photos.length} — ${photo.caption}`;
+
+            const dotsContainer = document.getElementById('gallery-dots');
+            dotsContainer.innerHTML = '';
+            gallery.photos.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = `w-2.5 h-2.5 rounded-full transition-all ${idx === currentPhotoIndex ? 'bg-terracotta w-6' : 'bg-sicilyBlue/30'}`;
+                dot.onclick = () => { currentPhotoIndex = idx; updateGalleryView(); };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function nextGalleryImg() {
+            const total = galleries[currentGalleryKey].photos.length;
+            currentPhotoIndex = (currentPhotoIndex + 1) % total;
+            updateGalleryView();
+        }
+
+        function prevGalleryImg() {
+            const total = galleries[currentGalleryKey].photos.length;
+            currentPhotoIndex = (currentPhotoIndex - 1 + total) % total;
+            updateGalleryView();
+        }
+
+        document.getElementById('gallery-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'gallery-modal') closeGallery();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('gallery-modal').classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeGallery();
+            if (e.key === 'ArrowRight') nextGalleryImg();
+            if (e.key === 'ArrowLeft') prevGalleryImg();
+        });
+
+        // 4. Automatic Seasonal Price Calculation (€ 40 – € 100, night by night)
+        function getNightlyPrice(suiteKey, dateObj) {
+            const m = dateObj.getMonth() + 1;
+            // High season (July – August): € 85 Suite 1/3 | € 100 Suite 2
+            if (m === 7 || m === 8) {
+                return suiteKey === 'mono2' ? 100 : 85;
+            }
+            // Mid season (May–Jun & Sep–Oct): € 60 Suite 1/3 | € 75 Suite 2
+            if ([5, 6, 9, 10].includes(m)) {
+                return suiteKey === 'mono2' ? 75 : 60;
+            }
+            // Low season (November – April): € 40 Suite 1/3 | € 50 Suite 2
+            return suiteKey === 'mono2' ? 50 : 40;
+        }
+
+        function getSeasonLabel(dateObj) {
+            const m = dateObj.getMonth() + 1;
+            if (m === 7 || m === 8) return 'High Season';
+            if ([5, 6, 9, 10].includes(m)) return 'Mid Season';
+            return 'Low Season';
+        }
+
+        const suiteSelect = document.getElementById('suite-select');
+        const guestsSelect = document.getElementById('guests');
+        const checkinInput = document.getElementById('checkin');
+        const checkoutInput = document.getElementById('checkout');
+
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        const formatDate = (d) => d.toISOString().split('T')[0];
+        checkinInput.min = formatDate(today);
+        checkoutInput.min = formatDate(tomorrow);
+
+        function selectSuite(suiteValue) {
+            suiteSelect.value = suiteValue;
+            updateGuestsOptions();
+            updateBookingSummary();
+            document.getElementById('prenota').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateGuestsOptions() {
+            const selectedOption = suiteSelect.options[suiteSelect.selectedIndex];
+            const maxGuests = parseInt(selectedOption.getAttribute('data-max-guests'), 10);
+            const currentGuests = parseInt(guestsSelect.value, 10) || 2;
+
+            guestsSelect.innerHTML = '';
+            for (let i = 1; i <= maxGuests; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i === 1 ? '1 Guest' : `${i} Guests`;
+                if (i === Math.min(currentGuests, maxGuests)) {
+                    opt.selected = true;
+                }
+                guestsSelect.appendChild(opt);
+            }
+        }
+
+        function updateBookingSummary() {
+            const selectedOption = suiteSelect.options[suiteSelect.selectedIndex];
+            const minRate = parseInt(selectedOption.getAttribute('data-min'), 10);
+            const maxRate = parseInt(selectedOption.getAttribute('data-max'), 10);
+            const breakdownEl = document.getElementById('summary-breakdown');
+
+            const suiteNames = {
+                mono1: 'Suite 1 (1st Floor • 2 Guests)',
+                mono2: 'Suite 2 (1st Floor • 3 Guests)',
+                mono3: 'Suite 3 (1st Floor • 2 Guests)'
+            };
+
+            document.getElementById('summary-suite').textContent = suiteNames[suiteSelect.value];
+            const guestsCount = guestsSelect.value;
+            document.getElementById('summary-guests').textContent = guestsCount === '1' ? '1 Guest' : `${guestsCount} Guests`;
+
+            if (checkinInput.value && checkoutInput.value) {
+                const start = new Date(checkinInput.value + 'T00:00:00');
+                const end = new Date(checkoutInput.value + 'T00:00:00');
+                const diffTime = end - start;
+                const nights = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+                if (nights > 0) {
+                    let total = 0;
+                    const seasonCounts = {};
+                    const current = new Date(start);
+
+                    while (current < end) {
+                        const rate = getNightlyPrice(suiteSelect.value, current);
+                        const label = getSeasonLabel(current);
+                        total += rate;
+                        if (!seasonCounts[label]) {
+                            seasonCounts[label] = { count: 0, rate };
+                        }
+                        seasonCounts[label].count += 1;
+                        current.setDate(current.getDate() + 1);
+                    }
+
+                    document.getElementById('summary-nights').textContent = nights === 1 ? '1 Night' : `${nights} Nights`;
+                    document.getElementById('summary-total').textContent = `€ ${total} (estimated)`;
+
+                    breakdownEl.innerHTML = '';
+                    Object.keys(seasonCounts).forEach(season => {
+                        const info = seasonCounts[season];
+                        const row = document.createElement('div');
+                        row.className = 'flex justify-between';
+                        row.innerHTML = `<span>• ${info.count} ${info.count === 1 ? 'night' : 'nights'} (${season})</span><span>€ ${info.count * info.rate}</span>`;
+                        breakdownEl.appendChild(row);
+                    });
+                    breakdownEl.classList.remove('hidden');
+                } else {
+                    document.getElementById('summary-nights').textContent = 'Invalid dates';
+                    document.getElementById('summary-total').textContent = `€ ${minRate} – ${maxRate} / night`;
+                    breakdownEl.classList.add('hidden');
+                }
+            } else {
+                document.getElementById('summary-nights').textContent = 'Select dates';
+                document.getElementById('summary-total').textContent = `€ ${minRate} – ${maxRate} / night`;
+                breakdownEl.classList.add('hidden');
+            }
+        }
+
+        suiteSelect.addEventListener('change', () => {
+            updateGuestsOptions();
+            updateBookingSummary();
+        });
+        guestsSelect.addEventListener('change', updateBookingSummary);
+
+        checkinInput.addEventListener('change', () => {
+            if (checkinInput.value) {
+                const nextDay = new Date(checkinInput.value + 'T00:00:00');
+                nextDay.setDate(nextDay.getDate() + 1);
+                checkoutInput.min = formatDate(nextDay);
+                if (checkoutInput.value && new Date(checkoutInput.value) <= new Date(checkinInput.value)) {
+                    checkoutInput.value = formatDate(nextDay);
+                }
+            }
+            updateBookingSummary();
+        });
+        checkoutInput.addEventListener('change', updateBookingSummary);
+
+        // 5. Form Submission & WhatsApp Message Handler
+        const bookingForm = document.getElementById('booking-form');
+        const formError = document.getElementById('form-error');
+        const formErrorText = document.getElementById('form-error-text');
+        const bookingConfirmation = document.getElementById('booking-confirmation');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+
+            const checkin = checkinInput.value;
+            const checkout = checkoutInput.value;
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!checkin || !checkout || !fullname || !email || !phone) {
+                formErrorText.textContent = 'Please fill in all required fields marked with *.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            if (new Date(checkout) <= new Date(checkin)) {
+                formErrorText.textContent = 'The check-out date must be after the check-in date.';
+                formError.classList.remove('hidden');
+                return;
+            }
+
+            const suiteLabel = suiteSelect.options[suiteSelect.selectedIndex].text.split('—')[0].trim();
+            const guestsText = guestsSelect.value === '1' ? '1 guest' : `${guestsSelect.value} guests`;
+            const totalEstimate = document.getElementById('summary-total').textContent;
+            const notesValue = document.getElementById('notes').value.trim();
+
+            document.getElementById('confirmation-details').innerHTML = `
+                Thank you, <strong>${fullname}</strong>! We have prepared your request for <strong>${suiteLabel}</strong> from <strong>${checkin}</strong> to <strong>${checkout}</strong> (${guestsText}, estimate <strong>${totalEstimate}</strong>). Click below to send it right away on WhatsApp to <strong>Lavinia</strong> or <strong>Leandro</strong>.
+            `;
+
+            let waMessage = `Hello! I would like to check availability for Alcantara Suite (Via Alcantara 24, Erice Casa Santa):\n` +
+                            `• Suite: ${suiteLabel}\n` +
+                            `• Check-in: ${checkin}\n` +
+                            `• Check-out: ${checkout}\n` +
+                            `• Guests: ${guestsText}\n` +
+                            `• Estimated total: ${totalEstimate}\n` +
+                            `• Name: ${fullname}\n` +
+                            `• Email: ${email}\n` +
+                            `• Phone: ${phone}`;
+            if (notesValue) {
+                waMessage += `\n• Notes: ${notesValue}`;
+            }
+
+            const encodedMessage = encodeURIComponent(waMessage);
+            document.getElementById('wa-link-lavinia').href = `https://wa.me/393476825798?text=${encodedMessage}`;
+            document.getElementById('wa-link-leandro').href = `https://wa.me/393494225849?text=${encodedMessage}`;
+
+            bookingForm.classList.add('hidden');
+            bookingConfirmation.classList.remove('hidden');
+        });
+
+        function resetBookingForm() {
+            bookingForm.reset();
+            updateGuestsOptions();
+            updateBookingSummary();
+            bookingConfirmation.classList.add('hidden');
+            bookingForm.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
